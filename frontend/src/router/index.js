@@ -1,4 +1,4 @@
-import { createRouter, createWebHistory } from 'vue-router'
+import { createRouter, createWebHistory, createWebHashHistory } from 'vue-router'
 import { useUserStore, ROLE_HOME } from '@/store/user'
 import { getToken } from '@/utils/auth'
 import Layout from '@/layout/index.vue'
@@ -146,7 +146,8 @@ export const asyncRoutes = [
 ]
 
 const router = createRouter({
-  history: createWebHistory(),
+  // 演示版用 hash 路由，GitHub Pages 无需服务器配置，刷新也不会 404
+  history: import.meta.env.MODE === 'demo' ? createWebHashHistory(import.meta.env.BASE_URL) : createWebHistory(),
   routes: [...constantRoutes, ...asyncRoutes, { path: '/:pathMatch(.*)*', redirect: '/404' }],
   scrollBehavior: () => ({ top: 0 })
 })

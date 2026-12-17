@@ -54,7 +54,7 @@
         </template>
         <template #status="{ row }">
           <el-switch
-            :model-value="row.status"
+            :model-value="(row && row.status) ?? 1"
             :active-value="1"
             :inactive-value="0"
             @change="(val) => toggleStatus(row, val)"

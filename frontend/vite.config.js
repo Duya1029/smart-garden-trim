@@ -3,7 +3,9 @@ import vue from '@vitejs/plugin-vue'
 import { fileURLToPath, URL } from 'node:url'
 
 // Vite 5 配置：Vue3 + @ 别名 + 开发代理
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
+  // 演示版部署到 GitHub Pages 子路径，本地开发仍为根路径
+  base: mode === 'demo' ? '/smart-garden-trim/' : '/',
   plugins: [vue()],
   resolve: {
     // @ 别名指向 src 目录
@@ -30,7 +32,7 @@ export default defineConfig({
     }
   },
   build: {
-    outDir: 'dist',
+    outDir: mode === 'demo' ? 'docs' : 'dist',
     chunkSizeWarningLimit: 1500
   }
-})
+}))
